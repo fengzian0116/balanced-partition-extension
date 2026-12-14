@@ -1,0 +1,333 @@
+\begin{abstract}A balanced partition of a \(2b\)-set splits it into two \(b\)-sets. We ask when both parts can be joined to the same new \(b\)-set while retaining large intersections with every set obtained in this way. For an \(r\)-uniform hypergraph with \(b=\lfloor r/5\rfloor\), we prove such an extension theorem under local covering, sparsity, compression and core hypotheses. For every positive integer \(M\), the choice \(L=10^8M^2\) works for all \(r\ge L\). The proof fixes the added set independently of the tests used to certify the two extensions and bounds the final intersection loss by \(\lfloor r/M\rfloor\).\end{abstract}
+
+\section{The extension problem}
+
+Let \(\Omega\) be an \(n\)-element set and let \(\mathcal H\subseteq 2^\Omega\) be \(r\)-uniform, so that every edge has size \(r\). We take \(r\ge1\) and write \(b=\lfloor r/5\rfloor\). A transversal of a family of sets meets every member. Write \(\tau\) for the minimum size of a transversal, with \(\tau(\varnothing)=0\) and value \(+\infty\) if no transversal exists. For \(S\subseteq\Omega\), write
+\[
+  \mathcal H[S]=\{F\in\mathcal H:F\subseteq S\}.
+\]
+
+For nonnegative integers \(s,\eta\) and a set \(X\subseteq\Omega\), write
+\begin{equation}\label{pseven-en-test}
+  \mathsf L_{s,\eta}(X)\quad\Longleftrightarrow\quad
+  \begin{aligned}
+  &\text{for every }S\subseteq\Omega\text{ with } |S|\le s,\\[-2pt]
+  &\text{there is }F\in\mathcal H\text{ with } |(F\cap S)\setminus X|\le\eta.
+  \end{aligned}
+\end{equation}
+Thus the edge \(F\) may depend on the test set \(S\). A key step will be to construct two sets satisfying \eqref{pseven-en-test} with the same added points, even though their witnessing edges may vary with \(S\).
+
+\subsection{Hypotheses}
+
+Write \([x]_+=\max\{x,0\}\). All sets below are subsets of \(\Omega\). Edges quantified together need not be distinct.
+
+\paragraph{Local covering.} For every \(S\) with \(|S|\le3r-3\), one has \(\tau(\mathcal H[S])\le1\). In particular, whenever \(\mathcal H[S]\) is nonempty, all its edges have a common point.
+
+\paragraph{Sparsity.} Whenever \(|S|\le\lfloor3r/5\rfloor\), \(D\subseteq S\) and \(|D|\le\lfloor r/56\rfloor\), there is an edge \(F\in\mathcal H\) such that
+\[
+  F\cap D=\varnothing,\qquad 250|F\cap S|\le99r.
+\]
+
+\paragraph{Compression.} Take any \(A,B\in\mathcal H\), any sets \(S,D\), and any nonnegative integers \(t,a,u,m\) satisfying
+\[
+\begin{gathered}
+ m>0,\qquad |D|\le u,\qquad 2mu\le |A\cap B|\le t+u,\\
+ |E\cap G|\ge a\quad(E,G\in\mathcal H),\qquad
+ \tau(\mathcal H)>t .
+\end{gathered}
+\]
+There must be an \(F\in\mathcal H\) with
+\begin{equation}\label{pseven-en-compression}
+\begin{aligned}
+ &F\cap D=\varnothing,\qquad |F\cap A\cap B|\le2u,\\
+ &m\,|(F\cap S)\setminus(A\cup B)|
+    \le |S|+m^2\bigl([r-5a]_++4u+3\bigr).
+\end{aligned}
+\end{equation}
+Here \(a\) is a variable lower bound for pairwise intersections. The sets \(D,S\) are unrelated in this hypothesis.
+
+\paragraph{Core at scale \(L\).} Let \(L\) be a positive integer and put \(e=\lfloor r/L\rfloor\). Assume that
+\begin{equation}\label{pseven-en-core}
+ |F\cap G|\ge b-e\quad(F,G\in\mathcal H),\qquad
+ \tau(\mathcal H)>[b-e]_+ .
+\end{equation}
+There are also three pairwise disjoint \(b\)-sets \(P,Q,R\) for which
+\begin{equation}\label{pseven-en-base}
+ \mathsf L_{10r,e}(X)\quad
+ \bigl(X\in\mathcal B\bigr),\qquad
+ \mathcal B=\{P\cup Q,\ P\cup R,\ Q\cup R\}.
+\end{equation}
+
+\subsection{Statement}
+
+\begin{theorem}\label{pseven-en-main}
+For every positive integer \(M\), there are positive integers \(L,r_0\) such that the following holds for every integer \(r\ge r_0\), every \(n\ge0\) and every \(r\)-uniform hypergraph \(\mathcal H\) on \(n\) points. If the four hypotheses above hold at scale \(L\), let \(\varepsilon=\lfloor r/M\rfloor\). There exist pairwise disjoint \(b\)-sets \(P,Q,R\), a set \(Y\) and a family \(\mathcal V\subseteq 2^\Omega\) satisfying
+\begin{equation}\label{pseven-en-goals}
+\begin{aligned}
+ 250|Y\cap(P\cup Q\cup R)|&\le99r,\\
+ |Z\cap Y|&\ge b-\varepsilon &&(Z\in\mathcal V),\\
+ |Z\cap Z'|&\ge b-\varepsilon &&(Z,Z'\in\mathcal V).
+\end{aligned}
+\end{equation}
+Moreover \(\mathcal B\subseteq\mathcal V\). For every \(X\in\mathcal B\) and every \(U\subseteq X\) with \(|U|=b\), there exists a \(b\)-set \(W\) with
+\begin{equation}\label{pseven-en-goalexchange}
+ W\cap X=\varnothing,\qquad
+ U\cup W\in\mathcal V,\qquad
+ (X\setminus U)\cup W\in\mathcal V .
+\end{equation}
+One may take \(L=r_0=100(1000M)^2\).
+\end{theorem}
+
+The construction uses the original \(P,Q,R\) from \eqref{pseven-en-base}, chooses \(Y\) to be an edge and takes all members of \(\mathcal V\) to have size \(2b\). The extension requirement \eqref{pseven-en-goalexchange} concerns the three specified sets \(X\in\mathcal B\). The choice of \(W\) may depend on \(X\) and \(U\).
+
+\section{Two intersection estimates}
+
+The bound in \eqref{pseven-en-core} passes from edges to sets satisfying \eqref{pseven-en-test} at a controlled cost. We first record the two forms of this observation.
+
+\begin{lemma}\label{pseven-en-transfer}
+Assume \(|F\cap G|\ge b-e\) for all \(F,G\in\mathcal H\). If \(\mathsf L_{2r,\eta}(Z)\) holds, then
+\[
+ |T\cap Z|\ge b-e-\eta\qquad(T\in\mathcal H).
+\]
+If also \(|Z|\le2r\) and \(\mathsf L_{2r,\eta}(Z')\) holds, then
+\[
+ |Z\cap Z'|\ge b-e-2\eta .
+\]
+\end{lemma}
+\begin{proof}
+Use \(T\) as a test set for \(Z\), which is possible since \(|T|=r\). The resulting edge \(A\) gives
+\[
+  b-e\le |T\cap A|
+  \le |T\cap Z|+|(A\cap T)\setminus Z|
+  \le |T\cap Z|+\eta .
+\]
+Next use \(Z\) as a test set for \(Z'\) and call the resulting edge \(K\). By the first estimate,
+\[
+  b-e-\eta\le |K\cap Z|\le |Z\cap Z'|+\eta .\qedhere
+\]
+\end{proof}
+
+The local covering hypothesis gives an upper bound on the total overlap of four edges. Its use below will depend on keeping one particular triple intersection small enough to avoid.
+
+\begin{lemma}\label{pseven-en-four}
+Under local covering, if \(F,G,A,K\in\mathcal H\) and \(K\cap F\cap G\cap A=\varnothing\), then
+\begin{equation}\label{pseven-en-fourineq}
+\begin{aligned}
+  &|F\cap A|+|G\cap A|+|(F\cap G)\setminus A|\\
+  &\hspace{35mm}{}+|K\cap(F\cup G\cup A)|\le r+2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the four edges had union of size at most \(3r-3\), a transversal of size at most one for the edges contained in that union would supply a common point. Hence the union has at least \(3r-2\) points. Adding \(F,G,K\) successively to \(A\) gives
+\[
+\begin{aligned}
+ |A\cup F\cup G\cup K|
+ &=4r-|F\cap A|-|G\cap A|\\
+ &\quad-|(F\cap G)\setminus A|-|K\cap(F\cup G\cup A)|.
+\end{aligned}
+\]
+Comparison gives \eqref{pseven-en-fourineq}.
+\end{proof}
+
+\section{Extending one balanced partition}
+
+Throughout this section assume local covering, compression and \eqref{pseven-en-core}. We work with positive integers \(e,m\) and a nonnegative integer \(h\) such that
+\begin{equation}\label{pseven-en-bounds}
+\begin{gathered}
+ e\le b,\qquad 6me\le b-e,\\
+ 6r+m^2\bigl(r-5(b-e)+12e+3\bigr)\le mh .
+\end{gathered}
+\end{equation}
+Put \(\delta=3h+113e\). Fix a disjoint union \(X=U\sqcup V\) with \(|U|=|V|=b\) and assume \(\mathsf L_{2r,e}(X)\). Our aim is a single \(b\)-set \(W\subseteq\Omega\setminus X\) for which
+\begin{equation}\label{pseven-en-aim}
+ \mathsf L_{2r,\delta}(U\cup W)\qquad\text{and}\qquad \mathsf L_{2r,\delta}(V\cup W).
+\end{equation}
+
+\subsection{Three fixed edges}
+
+Lemma~\ref{pseven-en-transfer} gives
+\begin{equation}\label{pseven-en-large}
+ |T\cap X|\ge b-2e\qquad(T\in\mathcal H).
+\end{equation}
+Choose a \((b-e)\)-subset of \(V\). Since \(\tau(\mathcal H)>b-e\), some edge \(F\) misses it. Repeating the argument inside \(U\) gives an edge \(G\) with the complementary property. Thus
+\begin{equation}\label{pseven-en-cross}
+ |F\cap V|\le e,\qquad |G\cap U|\le e .
+\end{equation}
+Since \(|F\cup G|\le2r\), use \(\mathsf L_{2r,e}(X)\) to choose \(A\in\mathcal H\) with \(|(A\cap(F\cup G))\setminus X|\le e\). A point of \(F\cap A\) outside \(U\) lies either outside \(X\) or in \(F\cap V\). Applying the same reasoning to \(G\) yields
+\begin{equation}\label{pseven-en-cut}
+  |(F\cap A)\setminus U|\le2e,\qquad |(G\cap A)\setminus V|\le2e.
+\end{equation}
+Combining \eqref{pseven-en-cut} with \eqref{pseven-en-core} and the sizes of the two parts gives
+\begin{equation}\label{pseven-en-missing}
+\begin{aligned}
+ b-e\le |F\cap A|&\le b+2e, &|U\setminus(F\cap A)|&\le3e,\\
+ b-e\le |G\cap A|&\le b+2e, &|V\setminus(G\cap A)|&\le3e .
+\end{aligned}
+\end{equation}
+Indeed, at least \(b-e-2e\) points of \(F\cap A\) lie in \(U\), and the other row follows by exchanging the parts. The fixed sets
+\[
+ D=F\cap G\cap A,\qquad
+ C=(F\cap G)\setminus A,\qquad
+ W_0=C\setminus X
+\]
+will be used for every later test. We have
+\begin{equation}\label{pseven-en-triple}
+ |D|\le 3e,\qquad |C|\ge b-4e .
+\end{equation}
+The first bound follows from \(D\subseteq((F\cap A)\setminus U)\cup(G\cap U)\), and the second from \(|F\cap G|\ge b-e\).
+
+\subsection{Using compression in both orders}
+
+\begin{lemma}\label{pseven-en-one}
+We have \(|C|\le b+16e\). For every \(T\subseteq\Omega\) of size at most \(6r\), there is an edge \(K\) such that
+\begin{equation}\label{pseven-en-onebounds}
+\begin{aligned}
+ |(K\cap T)\setminus(G\cup A)|&\le h, & |K\cap V|&\le9e,\\
+ |K\cap G|&\le b+19e, & |(K\cap A)\setminus U|&\le33e .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply compression to the ordered pair \((G,A)\), with test set \(T\), forbidden set \(D\) and parameters
+\[
+  t=a=b-e,\qquad u=3e.
+\]
+By \eqref{pseven-en-bounds} and \eqref{pseven-en-missing},
+\[
+ 2mu=6me\le b-e\le |G\cap A|\le b+2e=t+u .
+\]
+The bound on \(D\) is \eqref{pseven-en-triple}, and the remaining assumptions follow from \eqref{pseven-en-core}. Since \(5(b-e)\le r\), the operation \([\,\cdot\,]_+\) leaves \(r-5(b-e)\) unchanged. Consequently \eqref{pseven-en-compression} provides an edge \(K\) with
+\[
+ K\cap D=\varnothing,\qquad |K\cap G\cap A|\le6e,\qquad
+ m\,|(K\cap T)\setminus(G\cup A)|\le mh ,
+\]
+where the last inequality uses \eqref{pseven-en-bounds}. In particular the first estimate of \eqref{pseven-en-onebounds} follows. Also
+\[
+ |K\cap V|\le |K\cap G\cap A|+|V\setminus(G\cap A)|\le9e.
+\]
+Thus \eqref{pseven-en-large} gives \(|K\cap U|\ge b-11e\), and at most \(3e\) points of \(U\) are missing from \(F\cap A\). Hence
+\begin{equation}\label{pseven-en-ku}
+ |K\cap A\cap U|\ge b-14e .
+\end{equation}
+
+The disjointness \(K\cap D=\varnothing\) allows us to apply Lemma~\ref{pseven-en-four}. Since \(K\cap G\) and \(K\cap A\) overlap in at most \(6e\) points, we obtain
+\begin{equation}\label{pseven-en-five}
+\begin{aligned}
+ &|F\cap A|+|G\cap A|+|C|+|K\cap G|+|K\cap A|\\
+ &\qquad\le r+2+6e\le 5b+12e .
+\end{aligned}
+\end{equation}
+The last inequality uses \(r\le5b+4\) and \(e\ge1\). In \eqref{pseven-en-five}, each of the four terms other than \(|C|\) is at least \(b-e\), giving \(|C|\le b+16e\). To bound either of the last two terms, the other four now have sum at least \(3(b-e)+(b-4e)\) by \eqref{pseven-en-triple}. Thus both \(|K\cap G|\) and \(|K\cap A|\) are at most \(b+19e\). Subtracting \eqref{pseven-en-ku} from the latter bound gives \(33e\) as claimed. The estimate for the fixed set \(C\) can already be obtained by taking \(T=\varnothing\).
+\end{proof}
+
+\begin{lemma}\label{pseven-en-joint}
+For every \(S\subseteq\Omega\) with \(|S|\le2r\), there exist edges \(K,J\) such that
+\begin{equation}\label{pseven-en-jointbounds}
+\begin{aligned}
+ |(K\cap S)\setminus(G\cup A)|&\le h,
+ & |(J\cap S)\setminus(F\cup A)|&\le h,\\
+ |K\cap G|&\le b+19e,
+ & |J\cap F|&\le b+19e,\\
+ |(K\cap A)\setminus U|&\le33e,
+ & |(J\cap A)\setminus V|&\le33e,
+\end{aligned}
+\end{equation}
+and, in addition,
+\begin{equation}\label{pseven-en-oute}
+ |(K\cap J)\setminus W_0|\le2h+44e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First choose \(K\) by Lemma~\ref{pseven-en-one} with \(T=S\cup F\). Then exchange \((F,U)\) with \((G,V)\) in that lemma and choose \(J\) with \(T=S\cup K\). The two test sets each have size at most \(3r\). Restricting the estimates to \(S\) gives \eqref{pseven-en-jointbounds}. The extra parts of the tests give
+\[
+ |(K\cap F)\setminus(G\cup A)|\le h,\qquad
+ |(J\cap K)\setminus(F\cup A)|\le h .
+\]
+Also \(|J\cap U|\le9e\) by the second application.
+
+To count the points of \((K\cap J)\setminus W_0\), separate the following cases.
+\begin{itemize}
+\item In \(A\), every such point belongs to \((K\cap A)\setminus U\) or to \(J\cap U\), contributing at most \(33e+9e\) points.
+\item Outside \(A\), points outside \(F\) belong to \((J\cap K)\setminus(F\cup A)\), while points in \(F\setminus G\) belong to \((K\cap F)\setminus(G\cup A)\). These two groups contribute at most \(2h\) points.
+\item The remaining points lie in \(C\setminus W_0\), hence in \(X=U\sqcup V\). They belong to \((G\cap U)\cup(F\cap V)\), of size at most \(2e\) by \eqref{pseven-en-cross}.
+\end{itemize}
+Adding the three bounds proves \eqref{pseven-en-oute}. The order of selection is important here. Including \(K\) in the second test controls the part of \(J\cap K\) outside \(F\cup A\).
+\end{proof}
+
+\subsection{Choosing the common set}
+
+\begin{lemma}\label{pseven-en-extension}
+Under the hypotheses of this section, there exists a \(b\)-set \(W\subseteq\Omega\setminus X\) satisfying \eqref{pseven-en-aim}.
+\end{lemma}
+\begin{proof}
+Fix \(W_0=(F\cap G)\setminus(A\cup X)\) as above. Lemma~\ref{pseven-en-one} gives \(|W_0|\le b+16e\). Since \(F\) is an edge, \(n\ge r\ge3b\), so \(\Omega\setminus X\) contains at least \(b\) points. Retain \(\min\{b,|W_0|\}\) points of \(W_0\) and, if necessary, add points from \(\Omega\setminus X\) to obtain a \(b\)-set \(W\). In particular,
+\begin{equation}\label{pseven-en-trim}
+ |W_0\setminus W|\le16e .
+\end{equation}
+
+Only now take an arbitrary \(S\) of size at most \(2r\) and choose \(K,J\) by Lemma~\ref{pseven-en-joint}. By \eqref{pseven-en-core} and \eqref{pseven-en-oute},
+\[
+ |K\cap J\cap W_0|\ge b-e-(2h+44e)=b-2h-45e .
+\]
+Since \(W_0\subseteq G\), these points also belong to \(K\cap G\cap W_0\). From \eqref{pseven-en-jointbounds} it follows that
+\[
+ |(K\cap G)\setminus W_0|
+ \le (b+19e)-(b-2h-45e)=2h+64e .
+\]
+A point of \(K\cap S\) outside \(U\cup W\) either misses \(G\cup A\), lies in \(A\setminus U\), or lies in \(G\) and is accounted for by \((K\cap G)\setminus W_0\) or \(W_0\setminus W\). Using \eqref{pseven-en-trim}, we obtain
+\[
+\begin{aligned}
+ |(K\cap S)\setminus(U\cup W)|
+ &\le |(K\cap S)\setminus(G\cup A)|+|(K\cap A)\setminus U|\\
+ &\quad+|(K\cap G)\setminus W_0|+|W_0\setminus W|\\
+ &\le h+33e+(2h+64e)+16e=\delta .
+\end{aligned}
+\]
+Using \(W_0\subseteq F\) instead gives \(|(J\cap F)\setminus W_0|\le2h+64e\). The same count with \((J,F,V)\) in place of \((K,G,U)\) yields \(|(J\cap S)\setminus(V\cup W)|\le\delta\). These two edges witness \eqref{pseven-en-aim} for the fixed choice of \(W\).
+\end{proof}
+
+\section{Parameter choices and the final family}
+
+\begin{proof}[Proof of Theorem~\ref{pseven-en-main}]
+Fix \(M\ge1\) and choose
+\[
+  m=1000M,\qquad L=r_0=100m^2 .
+\]
+For every \(r\ge r_0\), set
+\[
+ q=\left\lfloor\frac r m\right\rfloor,\qquad
+ e=\left\lfloor\frac r{100m^2}\right\rfloor,\qquad
+ h=16q,\qquad \delta=3h+113e .
+\]
+We verify \eqref{pseven-en-bounds} with the integer parts in place. First \(e\ge1\), and \(100m^2e\le r\) implies \(20m^2e\le b\). As \(6m+1\le20m^2\), this proves \(6me\le b-e\) and \(e\le b\). Writing \(r=5b+s\) with \(0\le s\le4\), we have
+\[
+ r-5(b-e)+12e+3=s+17e+3\le24e .
+\]
+Thus the left side of the second line of \eqref{pseven-en-bounds} is at most \(6r+24m^2e\le(6+24/100)r\). On the other hand \(r\ge2m\) gives \(mh=16mq\ge16(r-m)\ge8r\). This verifies the required inequalities. For the final error, \(e\le q\) gives
+\begin{equation}\label{pseven-en-errors}
+ e+2\delta=96q+227e\le323q\le1000q
+ \le\left\lfloor\frac rM\right\rfloor=\varepsilon .
+\end{equation}
+The last inequality holds because \(1000Mq=mq\le r\).
+
+Take \(P,Q,R\) from the core hypothesis. Since \(3b\le\lfloor3r/5\rfloor\), sparsity with \(S=P\cup Q\cup R\) and \(D=\varnothing\) supplies an edge \(Y\) satisfying the first inequality of \eqref{pseven-en-goals}. Define
+\[
+ \mathcal V=
+ \{Z\subseteq\Omega: |Z|=2b,\ \mathsf L_{2r,\delta}(Z)\}.
+\]
+For \(Z,Z'\in\mathcal V\), Lemma~\ref{pseven-en-transfer} gives
+\[
+ |Z\cap Y|\ge b-e-\delta,\qquad
+ |Z\cap Z'|\ge b-e-2\delta ,
+\]
+since \(|Z|=2b\le2r\). Equation \eqref{pseven-en-errors} proves the two remaining inequalities of \eqref{pseven-en-goals}.
+
+Finally every \(X\in\mathcal B\) has size \(2b\), and \eqref{pseven-en-base} implies \(\mathsf L_{2r,e}(X)\) by restricting the range of tests. Since \(e\le\delta\), it follows that \(X\in\mathcal V\). For each \(b\)-set \(U\subseteq X\), put \(V=X\setminus U\). Lemma~\ref{pseven-en-extension} gives \(W\) disjoint from \(X\) with \eqref{pseven-en-aim}. Both unions in that formula have size \(2b\), so they belong to the same family \(\mathcal V\). This proves \eqref{pseven-en-goalexchange} for every required partition.
+\end{proof}
+
+\section{Correspondence with the formal proof}
+
+The appendix \texttt{Proof.lean} represents \(\Omega\) by \texttt{Fin n} and families by finite sets of finite sets. Its predicate \texttt{cover} tests whether a transversal has size at most a given real threshold. The thresholds used here are integers. Natural-number division implements the floors, and truncated subtraction accounts for the positive parts in the hypotheses.
+
+In the namespace \texttt{PM616}, the predicate \texttt{Live} represents \(\mathsf L_{2r,\eta}\), while \texttt{core} uses the larger test range \(10r\). The lemmas \texttt{start\_edges}, \texttt{local1\_four} and \texttt{mid\_compress} give the three initial edges, the four-edge estimate and the simultaneous bounds of Lemma~\ref{pseven-en-joint}. The order of quantifiers in Lemma~\ref{pseven-en-extension} is enforced by \texttt{end\_live}, which uses \texttt{trim\_pad} before taking the test set. The arithmetic and the construction of \(\mathcal V\) are verified in \texttt{params} and \texttt{system\_from\_extension}. The theorem \texttt{extend\_all} combines these steps, and \texttt{pm616Extension} supplies the witnesses \(L,r_0\) for the final declaration \texttt{main\_result}.

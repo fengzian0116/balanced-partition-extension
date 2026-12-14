@@ -1,0 +1,333 @@
+\begin{abstract}将一个 \(2b\) 元集等分后，能否在两个部分上添入同一个新的 \(b\) 元集，并使这样得到的各个集合仍有较大的两两交集？对 \(r\) 一致超图，取 \(b=\lfloor r/5\rfloor\)，本文在局部覆盖、稀疏性、压缩及核心条件下证明这一扩张定理。任给正整数 \(M\)，取 \(L=10^8M^2\) 即可处理所有 \(r\ge L\)。证明选取的新集合与随后用来验证两项扩张性质的测试集无关，并将最终的交集大小相对于 \(b\) 的亏损控制在 \(\lfloor r/M\rfloor\) 以内。\end{abstract}
+
+\section{扩张问题}
+
+设 \(\Omega\) 是 \(n\) 元集，\(\mathcal H\subseteq 2^\Omega\) 是 \(r\) 一致超图，即每条边恰有 \(r\) 个顶点。设 \(r\ge1\)，记 \(b=\lfloor r/5\rfloor\)。与一个集合族的每个成员都相交的集合称为该族的横截集。用 \(\tau\) 表示横截集的最小大小，约定 \(\tau(\varnothing)=0\)，若横截集不存在则取值 \(+\infty\)。对 \(S\subseteq\Omega\)，记
+\[
+  \mathcal H[S]=\{F\in\mathcal H:F\subseteq S\}.
+\]
+
+对非负整数 \(s,\eta\) 及集合 \(X\subseteq\Omega\)，引入如下条件
+\begin{equation}\label{pseven-zh-test}
+  \mathsf L_{s,\eta}(X)\quad\Longleftrightarrow\quad
+  \begin{aligned}
+  &\text{对每个满足 } |S|\le s\text{ 的 }S\subseteq\Omega,\\[-2pt]
+  &\text{存在 }F\in\mathcal H\text{ 使得 } |(F\cap S)\setminus X|\le\eta.
+  \end{aligned}
+\end{equation}
+条件中的边 \(F\) 可以随测试集 \(S\) 改变。证明的关键在于构造两个满足 \eqref{pseven-zh-test} 的集合。它们的见证边可以随 \(S\) 改变，但给两个集合添入的点必须相同，且在选取 \(S\) 之前就要确定。
+
+\subsection{假设}
+
+记 \([x]_+=\max\{x,0\}\)。下文的集合都是 \(\Omega\) 的子集，同时量化的几条边允许相同。
+
+\paragraph{局部覆盖。} 对每个满足 \(|S|\le3r-3\) 的集合 \(S\)，有 \(\tau(\mathcal H[S])\le1\)。特别地，若 \(\mathcal H[S]\) 非空，则其中所有边有一个公共点。
+
+\paragraph{稀疏性。} 只要 \(|S|\le\lfloor3r/5\rfloor\)、\(D\subseteq S\) 且 \(|D|\le\lfloor r/56\rfloor\)，就存在一条边 \(F\in\mathcal H\) 满足
+\[
+  F\cap D=\varnothing,\qquad 250|F\cap S|\le99r.
+\]
+
+\paragraph{压缩。} 任取 \(A,B\in\mathcal H\)、集合 \(S,D\) 以及非负整数 \(t,a,u,m\)，使得
+\[
+\begin{gathered}
+ m>0,\qquad |D|\le u,\qquad 2mu\le |A\cap B|\le t+u,\\
+ |E\cap G|\ge a\quad(E,G\in\mathcal H),\qquad
+ \tau(\mathcal H)>t .
+\end{gathered}
+\]
+此时要求存在 \(F\in\mathcal H\) 满足
+\begin{equation}\label{pseven-zh-compression}
+\begin{aligned}
+ &F\cap D=\varnothing,\qquad |F\cap A\cap B|\le2u,\\
+ &m\,|(F\cap S)\setminus(A\cup B)|
+    \le |S|+m^2\bigl([r-5a]_++4u+3\bigr).
+\end{aligned}
+\end{equation}
+这里 \(a\) 是两两交集大小的可变下界。压缩条件对 \(D\) 与 \(S\) 的包含关系不作要求。
+
+\paragraph{尺度 \(L\) 下的核心。} 给定正整数 \(L\)，令 \(e=\lfloor r/L\rfloor\)。假设
+\begin{equation}\label{pseven-zh-core}
+ |F\cap G|\ge b-e\quad(F,G\in\mathcal H),\qquad
+ \tau(\mathcal H)>[b-e]_+ .
+\end{equation}
+还要求存在三个两两不交的 \(b\) 元集 \(P,Q,R\)，使得
+\begin{equation}\label{pseven-zh-base}
+ \mathsf L_{10r,e}(X)\quad
+ \bigl(X\in\mathcal B\bigr),\qquad
+ \mathcal B=\{P\cup Q,\ P\cup R,\ Q\cup R\}.
+\end{equation}
+
+\subsection{定理陈述}
+
+\begin{theorem}\label{pseven-zh-main}
+对任意正整数 \(M\)，存在正整数 \(L,r_0\)，使下述结论对所有整数 \(r\ge r_0\)、所有 \(n\ge0\) 以及 \(n\) 个顶点上的每个 \(r\) 一致超图 \(\mathcal H\) 成立。假设上述四个条件在尺度 \(L\) 下成立，并记 \(\varepsilon=\lfloor r/M\rfloor\)。则存在两两不交的 \(b\) 元集 \(P,Q,R\)、集合 \(Y\) 及集合族 \(\mathcal V\subseteq 2^\Omega\)，满足
+\begin{equation}\label{pseven-zh-goals}
+\begin{aligned}
+ 250|Y\cap(P\cup Q\cup R)|&\le99r,\\
+ |Z\cap Y|&\ge b-\varepsilon &&(Z\in\mathcal V),\\
+ |Z\cap Z'|&\ge b-\varepsilon &&(Z,Z'\in\mathcal V).
+\end{aligned}
+\end{equation}
+此外，\(\mathcal B\subseteq\mathcal V\)。对任意 \(X\in\mathcal B\) 以及任意满足 \(|U|=b\) 的 \(U\subseteq X\)，均存在一个 \(b\) 元集 \(W\)，使得
+\begin{equation}\label{pseven-zh-goalexchange}
+ W\cap X=\varnothing,\qquad
+ U\cup W\in\mathcal V,\qquad
+ (X\setminus U)\cup W\in\mathcal V .
+\end{equation}
+可以取 \(L=r_0=100(1000M)^2\)。
+\end{theorem}
+
+下面的构造沿用 \eqref{pseven-zh-base} 中的 \(P,Q,R\)，选取一条边作为 \(Y\)，并使 \(\mathcal V\) 的所有成员都恰有 \(2b\) 个元素。扩张要求 \eqref{pseven-zh-goalexchange} 只针对 \(\mathcal B\) 中指定的三个集合 \(X\)，选取的 \(W\) 可以依赖 \(X\) 和 \(U\)。
+
+\section{两个交集估计}
+
+利用 \eqref{pseven-zh-test}，可以把 \eqref{pseven-zh-core} 中对边的交集下界转化成对一般集合的交集下界。先给出这一估计的两种形式。
+
+\begin{lemma}\label{pseven-zh-transfer}
+设所有 \(F,G\in\mathcal H\) 都满足 \(|F\cap G|\ge b-e\)。若 \(\mathsf L_{2r,\eta}(Z)\) 成立，则
+\[
+ |T\cap Z|\ge b-e-\eta\qquad(T\in\mathcal H).
+\]
+若还有 \(|Z|\le2r\) 且 \(\mathsf L_{2r,\eta}(Z')\) 成立，则
+\[
+ |Z\cap Z'|\ge b-e-2\eta .
+\]
+\end{lemma}
+\begin{proof}
+因为 \(|T|=r\)，可用 \(T\) 测试 \(Z\)。由所得的边 \(A\) 可知
+\[
+  b-e\le |T\cap A|
+  \le |T\cap Z|+|(A\cap T)\setminus Z|
+  \le |T\cap Z|+\eta .
+\]
+接着用 \(Z\) 测试 \(Z'\)，将所得的边记为 \(K\)。由第一个估计，
+\[
+  b-e-\eta\le |K\cap Z|\le |Z\cap Z'|+\eta .\qedhere
+\]
+\end{proof}
+
+局部覆盖条件给出四条边的总重叠量的上界。为应用这个上界，下面将先使一个特定的三重交集足够小，再选取第四条边避开它。
+
+\begin{lemma}\label{pseven-zh-four}
+在局部覆盖条件下，若 \(F,G,A,K\in\mathcal H\) 且 \(K\cap F\cap G\cap A=\varnothing\)，则
+\begin{equation}\label{pseven-zh-fourineq}
+\begin{aligned}
+  &|F\cap A|+|G\cap A|+|(F\cap G)\setminus A|\\
+  &\hspace{35mm}{}+|K\cap(F\cup G\cup A)|\le r+2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+若四条边的并至多有 \(3r-3\) 个点，则包含在该并集中的所有边有大小至多为一的横截集，从而四条边有公共点。因此并集至少有 \(3r-2\) 个点。以 \(A\) 为起点依次加入 \(F,G,K\)，得到
+\[
+\begin{aligned}
+ |A\cup F\cup G\cup K|
+ &=4r-|F\cap A|-|G\cap A|\\
+ &\quad-|(F\cap G)\setminus A|-|K\cap(F\cup G\cup A)|.
+\end{aligned}
+\]
+比较即得 \eqref{pseven-zh-fourineq}。
+\end{proof}
+
+\section{一个等分的扩张}
+
+本节始终假设局部覆盖条件、压缩条件及 \eqref{pseven-zh-core} 成立。取正整数 \(e,m\) 及非负整数 \(h\)，满足
+\begin{equation}\label{pseven-zh-bounds}
+\begin{gathered}
+ e\le b,\qquad 6me\le b-e,\\
+ 6r+m^2\bigl(r-5(b-e)+12e+3\bigr)\le mh .
+\end{gathered}
+\end{equation}
+令 \(\delta=3h+113e\)。固定一个不交并 \(X=U\sqcup V\)，其中 \(|U|=|V|=b\)，并假设 \(\mathsf L_{2r,e}(X)\) 成立。我们的目标是找出同一个 \(b\) 元集 \(W\subseteq\Omega\setminus X\)，使得
+\begin{equation}\label{pseven-zh-aim}
+ \mathsf L_{2r,\delta}(U\cup W)\qquad\text{且}\qquad \mathsf L_{2r,\delta}(V\cup W).
+\end{equation}
+
+\subsection{固定三条边}
+
+由引理~\ref{pseven-zh-transfer}，
+\begin{equation}\label{pseven-zh-large}
+ |T\cap X|\ge b-2e\qquad(T\in\mathcal H).
+\end{equation}
+在 \(V\) 中取一个 \(b-e\) 元子集。由于 \(\tau(\mathcal H)>b-e\)，有一条边 \(F\) 与之不交。在 \(U\) 中重复此步骤，得到另一条边 \(G\)。于是
+\begin{equation}\label{pseven-zh-cross}
+ |F\cap V|\le e,\qquad |G\cap U|\le e .
+\end{equation}
+由于 \(|F\cup G|\le2r\)，由 \(\mathsf L_{2r,e}(X)\) 可选取 \(A\in\mathcal H\) 使得 \(|(A\cap(F\cup G))\setminus X|\le e\)。在 \(F\cap A\) 中而不在 \(U\) 中的点，要么在 \(X\) 之外，要么属于 \(F\cap V\)。对 \(G\) 作同样分析，得到
+\begin{equation}\label{pseven-zh-cut}
+  |(F\cap A)\setminus U|\le2e,\qquad |(G\cap A)\setminus V|\le2e.
+\end{equation}
+结合 \eqref{pseven-zh-cut}、\eqref{pseven-zh-core} 以及两部分的大小可知
+\begin{equation}\label{pseven-zh-missing}
+\begin{aligned}
+ b-e\le |F\cap A|&\le b+2e, &|U\setminus(F\cap A)|&\le3e,\\
+ b-e\le |G\cap A|&\le b+2e, &|V\setminus(G\cap A)|&\le3e .
+\end{aligned}
+\end{equation}
+事实上，\(F\cap A\) 至少有 \(b-e-2e\) 个点落在 \(U\) 中，交换两部分即得另一行。固定以下三个集合
+\[
+ D=F\cap G\cap A,\qquad
+ C=(F\cap G)\setminus A,\qquad
+ W_0=C\setminus X
+\]
+供此后所有测试使用。它们满足
+\begin{equation}\label{pseven-zh-triple}
+ |D|\le 3e,\qquad |C|\ge b-4e .
+\end{equation}
+第一个界来自 \(D\subseteq((F\cap A)\setminus U)\cup(G\cap U)\)，第二个界来自 \(|F\cap G|\ge b-e\)。
+
+\subsection{按两个次序应用压缩条件}
+
+\begin{lemma}\label{pseven-zh-one}
+有 \(|C|\le b+16e\)。对每个大小至多为 \(6r\) 的 \(T\subseteq\Omega\)，都存在一条边 \(K\) 满足
+\begin{equation}\label{pseven-zh-onebounds}
+\begin{aligned}
+ |(K\cap T)\setminus(G\cup A)|&\le h, & |K\cap V|&\le9e,\\
+ |K\cap G|&\le b+19e, & |(K\cap A)\setminus U|&\le33e .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+对有序边对 \((G,A)\) 应用压缩条件，取测试集 \(T\)、禁集 \(D\) 及参数
+\[
+  t=a=b-e,\qquad u=3e.
+\]
+由 \eqref{pseven-zh-bounds} 和 \eqref{pseven-zh-missing}，
+\[
+ 2mu=6me\le b-e\le |G\cap A|\le b+2e=t+u .
+\]
+禁集 \(D\) 的大小由 \eqref{pseven-zh-triple} 控制，余下条件由 \eqref{pseven-zh-core} 保证。由于 \(5(b-e)\le r\)，运算 \([\,\cdot\,]_+\) 保持 \(r-5(b-e)\) 不变。故 \eqref{pseven-zh-compression} 给出一条边 \(K\) 满足
+\[
+ K\cap D=\varnothing,\qquad |K\cap G\cap A|\le6e,\qquad
+ m\,|(K\cap T)\setminus(G\cup A)|\le mh ,
+\]
+其中最后一个不等式用到了 \eqref{pseven-zh-bounds}。这就给出了 \eqref{pseven-zh-onebounds} 的第一个估计。又有
+\[
+ |K\cap V|\le |K\cap G\cap A|+|V\setminus(G\cap A)|\le9e.
+\]
+因此，由 \eqref{pseven-zh-large} 得 \(|K\cap U|\ge b-11e\)，而 \(U\) 中至多有 \(3e\) 个点不属于 \(F\cap A\)。所以
+\begin{equation}\label{pseven-zh-ku}
+ |K\cap A\cap U|\ge b-14e .
+\end{equation}
+
+由 \(K\cap D=\varnothing\) 可应用引理~\ref{pseven-zh-four}。注意 \(K\cap G\) 与 \(K\cap A\) 至多重叠 \(6e\) 个点，因而
+\begin{equation}\label{pseven-zh-five}
+\begin{aligned}
+ &|F\cap A|+|G\cap A|+|C|+|K\cap G|+|K\cap A|\\
+ &\qquad\le r+2+6e\le 5b+12e .
+\end{aligned}
+\end{equation}
+最后一步用到 \(r\le5b+4\) 和 \(e\ge1\)。在 \eqref{pseven-zh-five} 中，除 \(|C|\) 外的四项都至少为 \(b-e\)，故 \(|C|\le b+16e\)。要估计最后两项中的任意一项，由 \eqref{pseven-zh-triple} 可知其余四项之和至少为 \(3(b-e)+(b-4e)\)。因此 \(|K\cap G|\) 和 \(|K\cap A|\) 都至多为 \(b+19e\)。从后一上界减去 \eqref{pseven-zh-ku} 中的下界，便得到所需的 \(33e\)。对固定集合 \(C\) 的估计仅取 \(T=\varnothing\) 即可得到。
+\end{proof}
+
+\begin{lemma}\label{pseven-zh-joint}
+对每个满足 \(|S|\le2r\) 的 \(S\subseteq\Omega\)，存在两条边 \(K,J\) 使得
+\begin{equation}\label{pseven-zh-jointbounds}
+\begin{aligned}
+ |(K\cap S)\setminus(G\cup A)|&\le h,
+ & |(J\cap S)\setminus(F\cup A)|&\le h,\\
+ |K\cap G|&\le b+19e,
+ & |J\cap F|&\le b+19e,\\
+ |(K\cap A)\setminus U|&\le33e,
+ & |(J\cap A)\setminus V|&\le33e,
+\end{aligned}
+\end{equation}
+并且
+\begin{equation}\label{pseven-zh-oute}
+ |(K\cap J)\setminus W_0|\le2h+44e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+先在引理~\ref{pseven-zh-one} 中取 \(T=S\cup F\)，选出 \(K\)。再将引理中的 \((F,U)\) 与 \((G,V)\) 互换，取 \(T=S\cup K\)，选出 \(J\)。这两个测试集的大小都至多为 \(3r\)。将估计限制在 \(S\) 上便得到 \eqref{pseven-zh-jointbounds}。测试集额外包含的部分给出
+\[
+ |(K\cap F)\setminus(G\cup A)|\le h,\qquad
+ |(J\cap K)\setminus(F\cup A)|\le h .
+\]
+第二次应用引理还给出 \(|J\cap U|\le9e\)。
+
+将 \((K\cap J)\setminus W_0\) 中的点分为以下几类来计数。
+\begin{itemize}
+\item 若点属于 \(A\)，它必在 \((K\cap A)\setminus U\) 或 \(J\cap U\) 中，故这类点至多有 \(33e+9e\) 个。
+\item 若点不属于 \(A\)，其中不在 \(F\) 的点属于 \((J\cap K)\setminus(F\cup A)\)，落在 \(F\setminus G\) 的点属于 \((K\cap F)\setminus(G\cup A)\)。这两组点共至多有 \(2h\) 个。
+\item 余下的点属于 \(C\setminus W_0\)，因而落在 \(X=U\sqcup V\) 中。它们属于 \((G\cap U)\cup(F\cap V)\)，由 \eqref{pseven-zh-cross} 知其大小至多为 \(2e\)。
+\end{itemize}
+三个上界相加即得 \eqref{pseven-zh-oute}。这里选取的次序很重要。把 \(K\) 放进第二个测试集，才能控制 \(J\cap K\) 落在 \(F\cup A\) 之外的部分。
+\end{proof}
+
+\subsection{选取共同添入的集合}
+
+\begin{lemma}\label{pseven-zh-extension}
+在本节假设下，存在一个满足 \eqref{pseven-zh-aim} 的 \(b\) 元集 \(W\subseteq\Omega\setminus X\)。
+\end{lemma}
+\begin{proof}
+如上固定 \(W_0=(F\cap G)\setminus(A\cup X)\)。由引理~\ref{pseven-zh-one}，有 \(|W_0|\le b+16e\)。由于 \(F\) 是一条边，\(n\ge r\ge3b\)，故 \(\Omega\setminus X\) 至少有 \(b\) 个点。保留 \(W_0\) 中的 \(\min\{b,|W_0|\}\) 个点，需要时再从 \(\Omega\setminus X\) 中补点，得到 \(b\) 元集 \(W\)。特别地，
+\begin{equation}\label{pseven-zh-trim}
+ |W_0\setminus W|\le16e .
+\end{equation}
+
+现在才任取大小至多为 \(2r\) 的集合 \(S\)，并由引理~\ref{pseven-zh-joint} 选取 \(K,J\)。由 \eqref{pseven-zh-core} 和 \eqref{pseven-zh-oute}，
+\[
+ |K\cap J\cap W_0|\ge b-e-(2h+44e)=b-2h-45e .
+\]
+由于 \(W_0\subseteq G\)，这些点也属于 \(K\cap G\cap W_0\)。结合 \eqref{pseven-zh-jointbounds} 可得
+\[
+ |(K\cap G)\setminus W_0|
+ \le (b+19e)-(b-2h-45e)=2h+64e .
+\]
+考察 \(K\cap S\) 中落在 \(U\cup W\) 之外的点。这样的点可能不在 \(G\cup A\) 中，也可能属于 \(A\setminus U\)。若它属于 \(G\)，则一定落在 \((K\cap G)\setminus W_0\) 或 \(W_0\setminus W\) 中。利用 \eqref{pseven-zh-trim} 可得
+\[
+\begin{aligned}
+ |(K\cap S)\setminus(U\cup W)|
+ &\le |(K\cap S)\setminus(G\cup A)|+|(K\cap A)\setminus U|\\
+ &\quad+|(K\cap G)\setminus W_0|+|W_0\setminus W|\\
+ &\le h+33e+(2h+64e)+16e=\delta .
+\end{aligned}
+\]
+利用 \(W_0\subseteq F\) 还可得到 \(|(J\cap F)\setminus W_0|\le2h+64e\)。以 \((J,F,V)\) 替换 \((K,G,U)\) 作同样的计数，便有 \(|(J\cap S)\setminus(V\cup W)|\le\delta\)。因此，对预先确定的 \(W\)，这两条边分别见证了 \eqref{pseven-zh-aim} 中的两个条件。
+\end{proof}
+
+\section{参数选取与最终集合族}
+
+\begin{proof}[定理~\ref{pseven-zh-main} 的证明]
+固定 \(M\ge1\)，取
+\[
+  m=1000M,\qquad L=r_0=100m^2 .
+\]
+对任意 \(r\ge r_0\)，令
+\[
+ q=\left\lfloor\frac r m\right\rfloor,\qquad
+ e=\left\lfloor\frac r{100m^2}\right\rfloor,\qquad
+ h=16q,\qquad \delta=3h+113e .
+\]
+下面保留取整运算，验证 \eqref{pseven-zh-bounds}。首先 \(e\ge1\)，由 \(100m^2e\le r\) 得 \(20m^2e\le b\)。由于 \(6m+1\le20m^2\)，故 \(6me\le b-e\) 且 \(e\le b\)。写成 \(r=5b+s\)，其中 \(0\le s\le4\)，则
+\[
+ r-5(b-e)+12e+3=s+17e+3\le24e .
+\]
+于是 \eqref{pseven-zh-bounds} 第二行的左端至多为 \(6r+24m^2e\le(6+24/100)r\)。另一方面，由 \(r\ge2m\) 得 \(mh=16mq\ge16(r-m)\ge8r\)，从而所需不等式成立。再利用 \(e\le q\) 估计最终误差，
+\begin{equation}\label{pseven-zh-errors}
+ e+2\delta=96q+227e\le323q\le1000q
+ \le\left\lfloor\frac rM\right\rfloor=\varepsilon .
+\end{equation}
+最后一步是因为 \(1000Mq=mq\le r\)。
+
+取核心条件给出的 \(P,Q,R\)。因为 \(3b\le\lfloor3r/5\rfloor\)，在稀疏性条件中令 \(S=P\cup Q\cup R\) 和 \(D=\varnothing\)，便得到满足 \eqref{pseven-zh-goals} 中第一个不等式的边 \(Y\)。定义
+\[
+ \mathcal V=
+ \{Z\subseteq\Omega: |Z|=2b,\ \mathsf L_{2r,\delta}(Z)\}.
+\]
+对 \(Z,Z'\in\mathcal V\)，由引理~\ref{pseven-zh-transfer}，
+\[
+ |Z\cap Y|\ge b-e-\delta,\qquad
+ |Z\cap Z'|\ge b-e-2\delta ,
+\]
+这里用到了 \(|Z|=2b\le2r\)。结合 \eqref{pseven-zh-errors} 即得 \eqref{pseven-zh-goals} 中的其余两个不等式。
+
+最后，每个 \(X\in\mathcal B\) 都恰有 \(2b\) 个元素。将 \eqref{pseven-zh-base} 的测试范围缩小便得到 \(\mathsf L_{2r,e}(X)\)。因为 \(e\le\delta\)，故 \(X\in\mathcal V\)。对每个 \(b\) 元集 \(U\subseteq X\)，令 \(V=X\setminus U\)。由引理~\ref{pseven-zh-extension} 可取与 \(X\) 不交且满足 \eqref{pseven-zh-aim} 的 \(W\)。该式中的两个并集大小都是 \(2b\)，因而都属于同一集合族 \(\mathcal V\)。故每个指定的等分都满足 \eqref{pseven-zh-goalexchange}。
+\end{proof}
+
+\section{与形式化证明的对应}
+
+附录 \texttt{Proof.lean} 以 \texttt{Fin n} 表示 \(\Omega\)，以有限集的有限集表示集合族。谓词 \texttt{cover} 判断是否存在大小不超过给定实数阈值的横截集，本文使用的阈值都是整数。形式证明以自然数除法实现向下取整，以自然数截断减法实现假设中的正部运算。
+
+在命名空间 \texttt{PM616} 中，谓词 \texttt{Live} 对应 \(\mathsf L_{2r,\eta}\)，而 \texttt{core} 使用较大的测试范围 \(10r\)。引理 \texttt{start\_edges}、\texttt{local1\_four} 和 \texttt{mid\_compress} 分别给出最初的三条边、四条边的重叠量估计及引理~\ref{pseven-zh-joint} 中的联合估计。引理~\ref{pseven-zh-extension} 的量词顺序体现在 \texttt{end\_live} 中，其中先应用 \texttt{trim\_pad}，随后才选取测试集。\texttt{params} 和 \texttt{system\_from\_extension} 分别验证参数不等式和集合族 \(\mathcal V\) 的构造。\texttt{extend\_all} 将这些步骤合在一起，\texttt{pm616Extension} 则为最终声明 \texttt{main\_result} 给出 \(L,r_0\) 的具体取值。
